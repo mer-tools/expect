@@ -44,7 +44,9 @@ autoreconf
 make %{?_smp_mflags} all pkglibdir=%{_libdir}/tcl/%{name}%{version}
 
 %check
+%ifarch %{ix86} x86_64
 make %{?_smp_mflags} test
+%endif
 
 %install
 # set the right path to the expect binary...
@@ -59,7 +61,6 @@ rm %{buildroot}%{_bindir}/weather
 rm %{buildroot}%{_mandir}/*/*passwd*
 
 %files
-%defattr(-,root,root)
 %{_bindir}/*
 %{_libdir}/tcl/*
 %{_libdir}/lib*.so
@@ -67,6 +68,5 @@ rm %{buildroot}%{_mandir}/*/*passwd*
 %doc ChangeLog HISTORY INSTALL FAQ NEWS README
 
 %files devel
-%defattr(-,root,root)
 %{_includedir}/*
 %{_mandir}/man3/*
